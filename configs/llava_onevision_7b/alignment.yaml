@@ -1,0 +1,17 @@
+# Intermediate alignment on LLaVA-OneVision-7B (Table S2): L_rec + 0.2 L_align at layers 8-19, 1,024 reference
+# queries per video, 32 GPUs x 4 videos. The 1- and 2-token models start from their reconstruction checkpoints (--init).
+# Larger budgets expand the query bank of an aligned model (--init-alignment <alignment_step12000.pt>): 4 and 10 tokens
+# per frame from the 2-token model, 20 from the 10-token model (--tokens-per-step 4 | 10 | 20). The six-token model
+# starts from the aligned 1-token model with --temporal-groups 6.
+frames: 32
+steps: 12000
+batch: 4
+lr: 2.0e-4
+warmup: 500
+decay_steps: 2000
+min_lr_ratio: 0.02
+weight_decay: 0.01
+ema_decay: 0.999
+align_weight: 0.2
+queries: 1024
+layers: "8:20"

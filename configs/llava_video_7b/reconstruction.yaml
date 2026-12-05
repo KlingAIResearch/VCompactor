@@ -1,0 +1,23 @@
+# Reconstruction pretraining on LLaVA-Video-7B (Table S2), 2 tokens per frame (128 tokens for 64 frames), 32 GPUs x
+# 4 videos. The decay starts once the held-out MSE plateaus, at step 28000 at the latest.
+frames: 64
+steps: 30000
+batch: 4
+lr: 2.0e-4
+warmup: 1000
+schedule: wsd
+until_converged: true
+converge_window: 4000
+converge_tol: 0.03
+decay_steps: 2000
+min_lr_ratio: 0.1
+weight_decay: 0.01
+ema_decay: 0.999
+width: 2048
+head_dim: 128
+encoder_depth: 8
+decoder_depth: 8
+tokens_per_step: 2
+subtokens_per_token: 4
+cos_weight: 1.0
+stats_batches: 8

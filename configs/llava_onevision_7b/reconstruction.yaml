@@ -1,0 +1,20 @@
+# Reconstruction pretraining on LLaVA-OneVision-7B (Table S2), 2 tokens per frame (64 tokens for 32 frames).
+# Paper run: 32 GPUs x 4 videos (the first 10k updates on 8 GPUs). The 1-token model uses steps: 22000,
+# decay_steps: 2000.
+frames: 32
+steps: 30000
+batch: 4
+lr: 2.0e-4
+warmup: 1000
+schedule: wsd
+decay_steps: 4000
+min_lr_ratio: 0.02
+weight_decay: 0.01
+ema_decay: 0.999
+width: 2048
+head_dim: 128
+encoder_depth: 8
+decoder_depth: 8
+tokens_per_step: 2
+subtokens_per_token: 4
+cos_weight: 1.0

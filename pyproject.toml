@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vcompactor"
+version = "0.1.0"
+description = "VCompactor: learning compact vision tokens for frozen VLMs"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4",
+    "accelerate>=1.0",
+    "safetensors",
+    "pyyaml",
+    "numpy",
+    "decord",
+    "datasets",
+    "huggingface_hub",
+    "einops",
+]
+
+[project.optional-dependencies]
+# LLaVA-NeXT needs Transformers 4.x and the Qwen3.5 architecture Transformers 5.x: install one backbone per environment
+llava = [
+    "transformers==4.57.1",
+    "llava @ git+https://github.com/LLaVA-VL/LLaVA-NeXT.git@bce12e479bc4dfee2b9c50c88137b01ff51bd483",
+]
+qwen = [
+    "transformers==5.19.0",
+    "qwen-vl-utils==0.0.14",
+    "flash-linear-attention==0.5.2",
+]
+eval = [
+    "lmms_eval @ git+https://github.com/EvolvingLMMs-Lab/lmms-eval.git@32d527db1e1359a3c3d0162a2df09cb286a8e280",
+]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["vcompactor*"]
+
+[tool.setuptools.package-data]
+"vcompactor.eval" = ["tasks/*/*"]

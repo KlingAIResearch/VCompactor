@@ -1,0 +1,21 @@
+# LLaVA-OneVision-7B / LLaVA-Video-7B (training, inference, evaluation). Tested versions (Python 3.12, CUDA 13).
+# Install PyTorch for your CUDA version first, then FlashAttention-2 with
+# `pip install flash-attn==2.7.4.post1 --no-build-isolation`, then this file and `pip install -e . --no-deps`.
+# Qwen3.6 / Qwen3.8 need a separate environment: requirements-qwen.txt.
+torch>=2.4
+transformers==4.57.1
+accelerate==1.13.0
+safetensors==0.7.0
+pyyaml==6.0.1
+numpy==2.1.0
+decord==0.6.0
+datasets==4.8.4
+huggingface_hub==0.36.2
+einops==0.8.2
+pytest
+
+# LLaVA-NeXT model code (LLaVA-OneVision / LLaVA-Video); its base install pulls no dependencies
+llava @ git+https://github.com/LLaVA-VL/LLaVA-NeXT.git@bce12e479bc4dfee2b9c50c88137b01ff51bd483
+
+# Evaluation: lmms-eval 0.7.3
+lmms_eval @ git+https://github.com/EvolvingLMMs-Lab/lmms-eval.git@32d527db1e1359a3c3d0162a2df09cb286a8e280

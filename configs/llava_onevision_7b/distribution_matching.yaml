@@ -1,0 +1,10 @@
+# Output-distribution matching on LLaVA-OneVision-7B (Table S2): L_KL + L_rec, 32 GPUs x 1 video, six
+# question-answer pairs per video.
+frames: 32
+steps: 5000
+lr: 1.0e-4
+warmup: 100
+weight_decay: 0.01
+qa_per_video: 6
+kl_weight: 1.0
+recon_weight: 1.0

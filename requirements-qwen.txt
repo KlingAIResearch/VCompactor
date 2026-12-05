@@ -1,0 +1,20 @@
+# Qwen3.6-35B-A3B / Qwen3.8-27B inference and evaluation (a separate environment from the LLaVA one: the Qwen3.5
+# architecture needs Transformers 5.x). Tested versions (Python 3.12, CUDA 13). Install PyTorch for your CUDA version
+# first, then FlashAttention-2 with `pip install flash-attn==2.7.4.post1 --no-build-isolation`, then this file and
+# `pip install -e . --no-deps`.
+torch>=2.4
+transformers==5.19.0
+accelerate==1.15.0
+qwen-vl-utils==0.0.14
+flash-linear-attention==0.5.2
+safetensors==0.8.0
+pyyaml
+numpy==2.1.0
+decord==0.6.0
+av==17.0.0
+datasets==4.8.4
+einops==0.8.2
+pytest
+
+# Evaluation: lmms-eval 0.7.3
+lmms_eval @ git+https://github.com/EvolvingLMMs-Lab/lmms-eval.git@32d527db1e1359a3c3d0162a2df09cb286a8e280

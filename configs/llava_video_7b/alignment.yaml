@@ -1,0 +1,14 @@
+# Intermediate alignment on LLaVA-Video-7B (Table S2). The 640-token model starts from the aligned 128-token
+# checkpoint: --init-alignment <alignment_step12000.pt> --tokens-per-step 10.
+frames: 64
+steps: 12000
+batch: 4
+lr: 2.0e-4
+warmup: 500
+decay_steps: 2000
+min_lr_ratio: 0.02
+weight_decay: 0.01
+ema_decay: 0.999
+align_weight: 0.2
+queries: 1024
+layers: "8:20"

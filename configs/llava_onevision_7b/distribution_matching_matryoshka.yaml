@@ -1,0 +1,11 @@
+# Matryoshka variant (Sec. B.4): one encoder with 20 tokens per frame serving 1/2/4/10/20 tokens per frame
+# (32/64/128/320/640 tokens). --init: the 20-token aligned checkpoint.
+frames: 32
+steps: 5000
+lr: 1.0e-4
+warmup: 100
+weight_decay: 0.01
+qa_per_video: 6
+kl_weight: 1.0
+recon_weight: 1.0
+matryoshka_budgets: "1,2,4,10,20"
