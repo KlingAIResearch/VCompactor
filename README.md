@@ -2,7 +2,7 @@
 
 # VCompactor: Learning Compact Vision Tokens for Frozen VLMs
 
-**Paper (coming soon)** | [**Checkpoints**](https://huggingface.co/dingyikang/VCompactor)
+**[Paper](https://arxiv.org/abs/2612.09375)** | [**Checkpoints**](https://huggingface.co/dingyikang/VCompactor)
 
 </div>
 
